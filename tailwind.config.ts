@@ -68,11 +68,18 @@ const config: Config = {
           DEFAULT: "hsl(var(--danger))",
           foreground: "hsl(var(--danger-foreground))",
         },
+        "surface-2": "hsl(var(--surface-2))",
+        "border-strong": "hsl(var(--border-strong))",
       },
       borderRadius: {
+        xl: "calc(var(--radius) + 0.25rem)",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: {
+        card: "var(--shadow-card)",
+        "card-hover": "var(--shadow-hover)",
       },
       keyframes: {
         "accordion-down": {

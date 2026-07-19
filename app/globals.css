@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 210 40% 98%;
     --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
@@ -35,16 +35,73 @@
     --brand: 222 47% 11%;
     --brand-foreground: 210 40% 98%;
 
-    --success: 142 71% 45%;
+    --success: 142 71% 38%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 50%;
+    --warning: 38 92% 42%;
     --warning-foreground: 0 0% 100%;
 
-    --danger: 0 72% 51%;
+    --danger: 0 72% 48%;
     --danger-foreground: 0 0% 100%;
 
+    /* additive polish tokens */
+    --surface-2: 210 40% 96%;
+    --border-strong: 214 28% 84%;
+    --chart-1: 222 47% 25%;
+
+    --shadow-card: 0 1px 2px 0 hsl(222 47% 11% / 0.05), 0 4px 14px -2px hsl(222 47% 11% / 0.06);
+    --shadow-hover: 0 6px 12px -4px hsl(222 47% 11% / 0.08), 0 16px 34px -8px hsl(222 47% 11% / 0.14);
+
     --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 45% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 45% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 47%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 22%;
+    --ring: 213 27% 74%;
+
+    --brand: 222 47% 11%;
+    --brand-foreground: 210 40% 98%;
+
+    --success: 142 64% 52%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 95% 60%;
+    --warning-foreground: 222 47% 11%;
+
+    --danger: 0 74% 63%;
+    --danger-foreground: 0 0% 100%;
+
+    --surface-2: 217 33% 15%;
+    --border-strong: 217 30% 30%;
+    --chart-1: 213 45% 70%;
+
+    --shadow-card: 0 1px 2px 0 hsl(0 0% 0% / 0.3), 0 4px 14px -2px hsl(0 0% 0% / 0.4);
+    --shadow-hover: 0 8px 30px -6px hsl(0 0% 0% / 0.55);
   }
 }
 

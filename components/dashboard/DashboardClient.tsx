@@ -1,6 +1,23 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import {
+  Wallet,
+  CalendarClock,
+  Coins,
+  Receipt,
+  Library,
+  Sparkles,
+  CheckCircle2,
+  Gauge,
+  Landmark,
+  Ruler,
+  TrendingUp,
+  ShieldAlert,
+  AlertTriangle,
+  Percent,
+  FileWarning,
+} from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MetricCard } from "./MetricCard";
 import { SectionLabel } from "./SectionLabel";
@@ -10,6 +27,7 @@ import { TopInstallmentsTable } from "./TopInstallmentsTable";
 import { getDashboardSummary } from "@/lib/api/reports";
 import { formatCurrency } from "@/lib/format/currency";
 import { formatPercent } from "@/lib/format/percent";
+import { cn } from "@/lib/utils";
 
 const PLACEHOLDER = "—";
 
@@ -27,6 +45,16 @@ function money(value: number | null | undefined, isLoading: boolean): string {
 function pct(value: number | null | undefined, isLoading: boolean): string {
   if (isLoading) return PLACEHOLDER;
   return formatPercent(value);
+}
+
+function RateBar({ value, tone }: { value: number | null | undefined; tone: "success" | "warning" | "danger" }) {
+  const pctWidth = Math.max(0, Math.min(1, value ?? 0)) * 100;
+  const barTone = tone === "success" ? "bg-success" : tone === "warning" ? "bg-warning" : "bg-danger";
+  return (
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
+      <div className={cn("h-full rounded-full", barTone)} style={{ width: `${pctWidth}%` }} />
+    </div>
+  );
 }
 
 export function DashboardClient() {
@@ -47,30 +75,30 @@ export function DashboardClient() {
 
   // KPI block (8 cards)
   const kpiCards = [
-    { label: "Active Loans", value: num(data?.totalActiveLoans, isLoading), tone: "success" as const, sublabel: "Status: ACTIVE" },
-    { label: "Monthly Collections", value: money(data?.monthlyCollectionsExpected, isLoading), tone: "muted" as const, sublabel: "Expected this month" },
-    { label: "Future Collections", value: money(data?.totalOutstandingAmountDue, isLoading), tone: "warning" as const, sublabel: "Remaining across active loans" },
-    { label: "Avg Monthly Installment", value: money(data?.averageMonthlyInstallment, isLoading), tone: "muted" as const },
-    { label: "Total Loans on Book", value: num(data?.totalLoansOnBook, isLoading), tone: "muted" as const },
-    { label: `New in ${currentYear}`, value: num(data?.newThisYear, isLoading), tone: "success" as const },
-    { label: "Matured / Closed", value: num(data?.maturedClosedCount, isLoading), tone: "muted" as const, sublabel: "Status: MATURED" },
-    { label: "Active Rate", value: pct(data?.activeRate, isLoading), tone: "success" as const },
+    { label: "Active Loans", value: num(data?.totalActiveLoans, isLoading), tone: "success" as const, sublabel: "Status: ACTIVE", icon: Wallet },
+    { label: "Monthly Collections", value: money(data?.monthlyCollectionsExpected, isLoading), tone: "muted" as const, sublabel: "Expected this month", icon: CalendarClock },
+    { label: "Future Collections", value: money(data?.totalOutstandingAmountDue, isLoading), tone: "warning" as const, sublabel: "Remaining across active loans", icon: Coins },
+    { label: "Avg Monthly Installment", value: money(data?.averageMonthlyInstallment, isLoading), tone: "muted" as const, icon: Receipt },
+    { label: "Total Loans on Book", value: num(data?.totalLoansOnBook, isLoading), tone: "muted" as const, icon: Library },
+    { label: `New in ${currentYear}`, value: num(data?.newThisYear, isLoading), tone: "success" as const, icon: Sparkles },
+    { label: "Matured / Closed", value: num(data?.maturedClosedCount, isLoading), tone: "muted" as const, sublabel: "Status: MATURED", icon: CheckCircle2 },
+    { label: "Active Rate", value: pct(data?.activeRate, isLoading), tone: "success" as const, icon: Gauge, children: <RateBar value={data?.activeRate} tone="success" /> },
   ];
 
   // Loan Book Size block (4 cards)
   const loanBookCards = [
-    { label: "Total Loan Book Size", value: money(data?.totalLoanBookSize, isLoading), tone: "muted" as const, sublabel: "Principal across active loans" },
-    { label: "Avg Loan Size", value: money(data?.averageLoanSize, isLoading), tone: "muted" as const, sublabel: "Average principal" },
-    { label: "Maturing This Month", value: money(data?.principalMaturingThisMonth, isLoading), tone: "warning" as const, sublabel: "Principal" },
-    { label: "Maturing Next 3 Months", value: money(data?.principalMaturingNext3Months, isLoading), tone: "warning" as const, sublabel: "Principal" },
+    { label: "Total Loan Book Size", value: money(data?.totalLoanBookSize, isLoading), tone: "muted" as const, sublabel: "Principal across active loans", icon: Landmark },
+    { label: "Avg Loan Size", value: money(data?.averageLoanSize, isLoading), tone: "muted" as const, sublabel: "Average principal", icon: Ruler },
+    { label: "Maturing This Month", value: money(data?.principalMaturingThisMonth, isLoading), tone: "warning" as const, sublabel: "Principal", icon: TrendingUp },
+    { label: "Maturing Next 3 Months", value: money(data?.principalMaturingNext3Months, isLoading), tone: "warning" as const, sublabel: "Principal", icon: TrendingUp },
   ];
 
   // Portfolio Quality block (4 cards)
   const qualityCards = [
-    { label: "PAR 30", value: pct(data?.par30Rate, isLoading), tone: "warning" as const, sublabel: "Active loans 30–89 days late" },
-    { label: "PAR 90", value: pct(data?.par90Rate, isLoading), tone: "danger" as const, sublabel: "Active loans 90+ days late" },
-    { label: "Collection Rate", value: pct(data?.repaymentCollectionRate, isLoading), tone: "success" as const, sublabel: "Collected vs expected" },
-    { label: "Missing Data", value: num(data?.missingDataCount, isLoading), tone: "danger" as const, sublabel: "Active loans missing installment" },
+    { label: "PAR 30", value: pct(data?.par30Rate, isLoading), tone: "warning" as const, sublabel: "Active loans 30–89 days late", icon: AlertTriangle, children: <RateBar value={data?.par30Rate} tone="warning" /> },
+    { label: "PAR 90", value: pct(data?.par90Rate, isLoading), tone: "danger" as const, sublabel: "Active loans 90+ days late", icon: ShieldAlert, children: <RateBar value={data?.par90Rate} tone="danger" /> },
+    { label: "Collection Rate", value: pct(data?.repaymentCollectionRate, isLoading), tone: "success" as const, sublabel: "Collected vs expected", icon: Percent, children: <RateBar value={data?.repaymentCollectionRate} tone="success" /> },
+    { label: "Missing Data", value: num(data?.missingDataCount, isLoading), tone: "danger" as const, sublabel: "Active loans missing installment", icon: FileWarning },
   ];
 
   return (

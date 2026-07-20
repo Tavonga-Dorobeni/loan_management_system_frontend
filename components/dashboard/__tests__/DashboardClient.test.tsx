@@ -172,7 +172,7 @@ describe("DashboardClient", () => {
     expect(screen.getByText("PAR 30")).toBeInTheDocument();
 
     // The Avg Loan Size card has no data — its value should fall back to "—"
-    const avgLoan = screen.getByText("Avg Loan Size").closest("div[class*='rounded-lg']");
+    const avgLoan = screen.getByText("Avg Loan Size").closest("div[class*='rounded']");
     expect(avgLoan).not.toBeNull();
     if (avgLoan) {
       expect(within(avgLoan as HTMLElement).getAllByText("—").length).toBeGreaterThan(0);

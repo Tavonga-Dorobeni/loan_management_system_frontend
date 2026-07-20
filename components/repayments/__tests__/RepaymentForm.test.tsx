@@ -85,8 +85,8 @@ describe("RepaymentForm — create", () => {
 
     // Period dropdown should resolve to Feb 2026 (the lowest non-COVERED slot).
     await waitFor(() =>
-      expect((screen.getByLabelText(/period/i) as HTMLSelectElement).value).toBe(
-        "2026-02",
+      expect(screen.getByRole("combobox", { name: /period/i })).toHaveTextContent(
+        "Feb 2026",
       ),
     );
 
@@ -109,27 +109,24 @@ describe("RepaymentForm — create", () => {
 
   it("disables already-covered slots in the Period select", async () => {
     mockSchedule();
+    const user = userEvent.setup();
     renderForm();
 
-    const select = (await screen.findByLabelText(/period/i)) as HTMLSelectElement;
-    // Wait for slots to populate.
+    // Wait for slots to populate, then open the dropdown to inspect the options.
     await waitFor(() =>
-      expect(select.querySelector('option[value="2026-01"]')).not.toBeNull(),
+      expect(screen.getByRole("combobox", { name: /period/i })).toHaveTextContent(
+        "Feb 2026",
+      ),
     );
+    await user.click(screen.getByRole("combobox", { name: /period/i }));
 
-    const jan = select.querySelector(
-      'option[value="2026-01"]',
-    ) as HTMLOptionElement;
-    const feb = select.querySelector(
-      'option[value="2026-02"]',
-    ) as HTMLOptionElement;
-    const mar = select.querySelector(
-      'option[value="2026-03"]',
-    ) as HTMLOptionElement;
+    const jan = await screen.findByRole("option", { name: /jan 2026/i });
+    const feb = screen.getByRole("option", { name: /feb 2026/i });
+    const mar = screen.getByRole("option", { name: /mar 2026/i });
 
-    expect(jan.disabled).toBe(true);
-    expect(feb.disabled).toBe(false);
-    expect(mar.disabled).toBe(false);
+    expect(jan).toHaveAttribute("aria-disabled", "true");
+    expect(feb).not.toHaveAttribute("aria-disabled");
+    expect(mar).not.toHaveAttribute("aria-disabled");
   });
 
   it("maps a 422 fieldError back to the form", async () => {
@@ -150,10 +147,9 @@ describe("RepaymentForm — create", () => {
 
     const user = userEvent.setup();
     renderForm();
-    await screen.findByLabelText(/period/i);
     await waitFor(() =>
-      expect((screen.getByLabelText(/period/i) as HTMLSelectElement).value).toBe(
-        "2026-02",
+      expect(screen.getByRole("combobox", { name: /period/i })).toHaveTextContent(
+        "Feb 2026",
       ),
     );
 

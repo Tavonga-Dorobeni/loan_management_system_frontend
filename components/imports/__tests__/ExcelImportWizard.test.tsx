@@ -177,11 +177,12 @@ describe("ExcelImportWizard", () => {
     );
 
     // Period dropdown defaults to May 2026 from the URL.
-    const periodSelect = screen.getByLabelText("Period") as HTMLSelectElement;
-    expect(periodSelect.value).toBe("2026-05");
+    const periodTrigger = screen.getByRole("combobox", { name: "Period" });
+    expect(periodTrigger).toHaveTextContent("May 2026");
 
     // User overrides to Jul 2026.
-    await user.selectOptions(periodSelect, "2026-07");
+    await user.click(periodTrigger);
+    await user.click(await screen.findByRole("option", { name: "Jul 2026" }));
 
     const fileInput = screen.getByLabelText(/excel file/i) as HTMLInputElement;
     const file = new File(["fake"], "rep.xlsx", {

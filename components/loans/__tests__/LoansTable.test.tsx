@@ -94,7 +94,8 @@ describe("LoansTable", () => {
     renderWith(<LoansTable />);
     await screen.findByText(/no loans/i);
 
-    await user.selectOptions(screen.getByLabelText(/status filter/i), "SUCCESS");
+    await user.click(screen.getByRole("combobox", { name: /status filter/i }));
+    await user.click(await screen.findByRole("option", { name: "SUCCESS" }));
 
     await waitFor(() => expect(replace).toHaveBeenCalled());
     const target = replace.mock.calls.at(-1)?.[0] as string;

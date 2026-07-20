@@ -6,7 +6,13 @@ import { CheckCircle2, FileSpreadsheet, Loader2, Upload, XCircle } from "lucide-
 import { Button } from "@/components/ui/button";
 import { FileInput } from "@/components/ui/file-input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toastApiError, toastImportSummary } from "@/components/toasts";
 import {
@@ -196,17 +202,17 @@ export function ExcelImportWizard({
               {requirePeriod && (
                 <div className="space-y-1.5">
                   <Label htmlFor={periodId}>Period</Label>
-                  <Select
-                    id={periodId}
-                    aria-label="Period"
-                    value={period}
-                    onChange={(e) => setPeriod(e.target.value)}
-                  >
-                    {periodOptions.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
+                  <Select value={period} onValueChange={setPeriod}>
+                    <SelectTrigger id={periodId} aria-label="Period">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {periodOptions.map((opt) => (
+                        <SelectItem key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
                   </Select>
                 </div>
               )}

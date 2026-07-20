@@ -1,7 +1,13 @@
 "use client";
 
 import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { ROLES } from "@/lib/rbac";
 
 const ENTITY_TYPES = [
@@ -14,6 +20,10 @@ const ENTITY_TYPES = [
 ] as const;
 
 const SOURCE_TYPES = ["api", "import", "system"] as const;
+
+const ALL_ROLES = "all";
+const ALL_ENTITIES = "all";
+const ANY_SOURCE = "all";
 
 export function ActivityFilters({
   actorRole,
@@ -39,43 +49,52 @@ export function ActivityFilters({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Select
-        aria-label="Actor role"
-        value={actorRole ?? ""}
-        onChange={(e) => onChange({ actorRole: e.target.value })}
-        className="h-9 w-auto"
+        value={actorRole && actorRole !== "" ? actorRole : ALL_ROLES}
+        onValueChange={(v) => onChange({ actorRole: v === ALL_ROLES ? "" : v })}
       >
-        <option value="">All roles</option>
-        {ROLES.map((r) => (
-          <option key={r} value={r}>
-            {r}
-          </option>
-        ))}
+        <SelectTrigger aria-label="Actor role" className="h-9 w-auto">
+          <SelectValue placeholder="All roles" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={ALL_ROLES}>All roles</SelectItem>
+          {ROLES.map((r) => (
+            <SelectItem key={r} value={r}>
+              {r}
+            </SelectItem>
+          ))}
+        </SelectContent>
       </Select>
       <Select
-        aria-label="Entity type"
-        value={entityType ?? ""}
-        onChange={(e) => onChange({ entityType: e.target.value })}
-        className="h-9 w-auto"
+        value={entityType && entityType !== "" ? entityType : ALL_ENTITIES}
+        onValueChange={(v) => onChange({ entityType: v === ALL_ENTITIES ? "" : v })}
       >
-        <option value="">All entities</option>
-        {ENTITY_TYPES.map((e) => (
-          <option key={e} value={e}>
-            {e}
-          </option>
-        ))}
+        <SelectTrigger aria-label="Entity type" className="h-9 w-auto">
+          <SelectValue placeholder="All entities" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={ALL_ENTITIES}>All entities</SelectItem>
+          {ENTITY_TYPES.map((e) => (
+            <SelectItem key={e} value={e}>
+              {e}
+            </SelectItem>
+          ))}
+        </SelectContent>
       </Select>
       <Select
-        aria-label="Source"
-        value={sourceType ?? ""}
-        onChange={(e) => onChange({ sourceType: e.target.value })}
-        className="h-9 w-auto"
+        value={sourceType && sourceType !== "" ? sourceType : ANY_SOURCE}
+        onValueChange={(v) => onChange({ sourceType: v === ANY_SOURCE ? "" : v })}
       >
-        <option value="">Any source</option>
-        {SOURCE_TYPES.map((s) => (
-          <option key={s} value={s}>
-            {s}
-          </option>
-        ))}
+        <SelectTrigger aria-label="Source" className="h-9 w-auto">
+          <SelectValue placeholder="Any source" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={ANY_SOURCE}>Any source</SelectItem>
+          {SOURCE_TYPES.map((s) => (
+            <SelectItem key={s} value={s}>
+              {s}
+            </SelectItem>
+          ))}
+        </SelectContent>
       </Select>
       <Input
         aria-label="From date"

@@ -68,7 +68,8 @@ describe("LoanForm — edit-status-only", () => {
     expect(screen.getByLabelText(/status/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/message/i)).toBeInTheDocument();
 
-    await user.selectOptions(screen.getByLabelText(/status/i), "SUCCESS");
+    await user.click(screen.getByRole("combobox", { name: /status/i }));
+    await user.click(await screen.findByRole("option", { name: "SUCCESS" }));
     await user.type(screen.getByLabelText(/message/i), "Approved by analyst");
     await user.click(screen.getByRole("button", { name: /save changes/i }));
 

@@ -1,6 +1,12 @@
 "use client";
 
-import { Select } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type Props = {
   value: number;
@@ -12,17 +18,17 @@ type Props = {
 export function YearSelector({ value, years, onChange, className }: Props) {
   const options = years.length > 0 ? years : [value];
   return (
-    <Select
-      aria-label="Year"
-      value={String(value)}
-      onChange={(e) => onChange(Number(e.target.value))}
-      className={className ?? "h-9 w-28"}
-    >
-      {options.map((y) => (
-        <option key={y} value={y}>
-          {y}
-        </option>
-      ))}
+    <Select value={String(value)} onValueChange={(v) => onChange(Number(v))}>
+      <SelectTrigger aria-label="Year" className={className ?? "h-9 w-28"}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((y) => (
+          <SelectItem key={y} value={String(y)}>
+            {y}
+          </SelectItem>
+        ))}
+      </SelectContent>
     </Select>
   );
 }

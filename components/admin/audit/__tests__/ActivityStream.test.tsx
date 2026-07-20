@@ -130,7 +130,8 @@ describe("ActivityStream", () => {
     renderWith();
     await screen.findByText(/no activity matches/i);
 
-    await user.selectOptions(screen.getByLabelText(/entity type/i), "loan");
+    await user.click(screen.getByRole("combobox", { name: /entity type/i }));
+    await user.click(await screen.findByRole("option", { name: "loan" }));
 
     await waitFor(() => expect(replace).toHaveBeenCalled());
     const target = replace.mock.calls.at(-1)?.[0] as string;

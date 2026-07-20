@@ -1,9 +1,16 @@
 "use client";
 
-import { Select } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 
 const STATUSES = ["PENDING", "SUCCESS", "FAILED"] as const;
+const ALL_STATUSES = "all";
 
 export function LoanFilters({
   status,
@@ -21,17 +28,20 @@ export function LoanFilters({
   return (
     <>
       <Select
-        aria-label="Status filter"
-        value={status ?? ""}
-        onChange={(e) => onChange({ status: e.target.value })}
-        className="h-9 w-auto"
+        value={status && status !== "" ? status : ALL_STATUSES}
+        onValueChange={(v) => onChange({ status: v === ALL_STATUSES ? "" : v })}
       >
-        <option value="">All statuses</option>
-        {STATUSES.map((s) => (
-          <option key={s} value={s}>
-            {s}
-          </option>
-        ))}
+        <SelectTrigger aria-label="Status filter" className="h-9 w-auto">
+          <SelectValue placeholder="All statuses" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={ALL_STATUSES}>All statuses</SelectItem>
+          {STATUSES.map((s) => (
+            <SelectItem key={s} value={s}>
+              {s}
+            </SelectItem>
+          ))}
+        </SelectContent>
       </Select>
       <Input
         aria-label="Type filter"

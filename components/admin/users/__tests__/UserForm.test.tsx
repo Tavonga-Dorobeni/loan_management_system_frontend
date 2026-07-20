@@ -129,7 +129,8 @@ describe("UserForm — edit", () => {
 
     await user.clear(screen.getByLabelText(/first name/i));
     await user.type(screen.getByLabelText(/first name/i), "Louise");
-    await user.selectOptions(screen.getByLabelText(/status/i), "disabled");
+    await user.click(screen.getByRole("combobox", { name: /status/i }));
+    await user.click(await screen.findByRole("option", { name: "Disabled" }));
     await user.click(screen.getByRole("button", { name: /save changes/i }));
 
     await waitFor(() => expect(push).toHaveBeenCalledWith("/admin/users"));

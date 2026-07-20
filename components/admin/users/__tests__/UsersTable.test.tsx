@@ -100,7 +100,8 @@ describe("UsersTable", () => {
     renderWithClient(<UsersTable />);
 
     await screen.findByText(/no users match/i);
-    await user.selectOptions(screen.getByLabelText(/role filter/i), "loan_officer");
+    await user.click(screen.getByRole("combobox", { name: /role filter/i }));
+    await user.click(await screen.findByRole("option", { name: "Loan Officer" }));
 
     await waitFor(() => expect(replace).toHaveBeenCalled());
     const target = replace.mock.calls.at(-1)?.[0] as string;

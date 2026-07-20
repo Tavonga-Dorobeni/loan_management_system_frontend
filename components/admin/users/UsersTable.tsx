@@ -6,12 +6,21 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Select } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { DataTable } from "@/components/data-table/DataTable";
 import { DataTableToolbar } from "@/components/data-table/Toolbar";
 import { usePaginatedQuery } from "@/hooks/usePaginatedQuery";
 import { listUsers, type User } from "@/lib/api/users";
 import { ROLES } from "@/lib/rbac";
+
+const ALL_ROLES = "all";
+const ALL_STATUSES = "all";
 
 const ROLE_LABELS: Record<(typeof ROLES)[number], string> = {
   admin: "Admin",
@@ -111,31 +120,39 @@ export function UsersTable() {
           placeholder="Search by name or email…"
         >
           <Select
-            aria-label="Role filter"
-            value={q.state.filters.role ?? ""}
-            onChange={(e) =>
-              q.setQuery({ filters: { role: e.target.value }, page: 1 })
+            value={q.state.filters.role && q.state.filters.role !== "" ? q.state.filters.role : ALL_ROLES}
+            onValueChange={(v) =>
+              q.setQuery({ filters: { role: v === ALL_ROLES ? "" : v }, page: 1 })
             }
-            className="h-9 w-auto"
           >
-            <option value="">All roles</option>
-            {ROLES.map((r) => (
-              <option key={r} value={r}>
-                {ROLE_LABELS[r]}
-              </option>
-            ))}
+            <SelectTrigger aria-label="Role filter" className="h-9 w-auto">
+              <SelectValue placeholder="All roles" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL_ROLES}>All roles</SelectItem>
+              {ROLES.map((r) => (
+                <SelectItem key={r} value={r}>
+                  {ROLE_LABELS[r]}
+                </SelectItem>
+              ))}
+            </SelectContent>
           </Select>
           <Select
-            aria-label="Status filter"
-            value={q.state.filters.status ?? ""}
-            onChange={(e) =>
-              q.setQuery({ filters: { status: e.target.value }, page: 1 })
+            value={
+              q.state.filters.status && q.state.filters.status !== "" ? q.state.filters.status : ALL_STATUSES
             }
-            className="h-9 w-auto"
+            onValueChange={(v) =>
+              q.setQuery({ filters: { status: v === ALL_STATUSES ? "" : v }, page: 1 })
+            }
           >
-            <option value="">All statuses</option>
-            <option value="active">Active</option>
-            <option value="disabled">Disabled</option>
+            <SelectTrigger aria-label="Status filter" className="h-9 w-auto">
+              <SelectValue placeholder="All statuses" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL_STATUSES}>All statuses</SelectItem>
+              <SelectItem value="active">Active</SelectItem>
+              <SelectItem value="disabled">Disabled</SelectItem>
+            </SelectContent>
           </Select>
           <Button asChild size="sm">
             <Link href="/admin/users/new">

@@ -8,7 +8,13 @@ import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { toast, toastApiError } from "@/components/toasts";
 import { ApiError } from "@/lib/api-client";
 import {
@@ -228,32 +234,35 @@ export function RepaymentForm(props: Props) {
       <div className="space-y-1.5">
         <Label htmlFor="period">Period</Label>
         <Select
-          id="period"
-          aria-label="Period"
-          aria-invalid={periodError ? true : undefined}
           value={periodValue}
-          onChange={(e) => handlePeriodChange(e.target.value)}
+          onValueChange={handlePeriodChange}
           disabled={submitting || !watchedLoanId || scheduleQ.isLoading}
         >
-          <option value="" disabled>
-            {scheduleQ.isLoading
-              ? "Loading schedule…"
-              : !watchedLoanId
-              ? "Enter a loan ID first"
-              : slots.length === 0
-              ? "No periods available"
-              : "Select a period"}
-          </option>
-          {slots.map((s) => (
-            <option
-              key={slotKey(s)}
-              value={slotKey(s)}
-              disabled={s.status === "COVERED"}
-            >
-              {SHORT_MONTHS[s.month - 1]} {s.year}
-              {s.status === "COVERED" ? " — paid" : s.status === "PARTIAL" ? " — partial" : ""}
-            </option>
-          ))}
+          <SelectTrigger id="period" aria-label="Period" aria-invalid={periodError ? true : undefined}>
+            <SelectValue
+              placeholder={
+                scheduleQ.isLoading
+                  ? "Loading schedule…"
+                  : !watchedLoanId
+                  ? "Enter a loan ID first"
+                  : slots.length === 0
+                  ? "No periods available"
+                  : "Select a period"
+              }
+            />
+          </SelectTrigger>
+          <SelectContent>
+            {slots.map((s) => (
+              <SelectItem
+                key={slotKey(s)}
+                value={slotKey(s)}
+                disabled={s.status === "COVERED"}
+              >
+                {SHORT_MONTHS[s.month - 1]} {s.year}
+                {s.status === "COVERED" ? " — paid" : s.status === "PARTIAL" ? " — partial" : ""}
+              </SelectItem>
+            ))}
+          </SelectContent>
         </Select>
         {selectedSlot && (
           <p className="text-xs text-muted-foreground">

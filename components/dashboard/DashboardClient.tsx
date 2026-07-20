@@ -102,72 +102,66 @@ export function DashboardClient() {
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Section A — KPIs / Loan Book Size / Portfolio Quality */}
-        <section className="space-y-6 lg:col-span-7">
-          <section aria-labelledby="kpi-label">
-            <SectionLabel id="kpi-label">Key Performance Indicators</SectionLabel>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              {kpiCards.map((c) => (
-                <MetricCard key={c.label} {...c} />
-              ))}
-            </div>
-          </section>
+    <div className="space-y-6">
+      {/* Section A — KPI cards */}
+      <section aria-labelledby="kpi-label">
+        <SectionLabel id="kpi-label">Key Performance Indicators</SectionLabel>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {kpiCards.map((c) => (
+            <MetricCard key={c.label} {...c} />
+          ))}
+        </div>
+      </section>
 
-          <section aria-labelledby="loan-book-label">
-            <SectionLabel id="loan-book-label">Loan Book Size</SectionLabel>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              {loanBookCards.map((c) => (
-                <MetricCard key={c.label} {...c} />
-              ))}
-            </div>
-          </section>
-
-          <section aria-labelledby="quality-label">
-            <SectionLabel id="quality-label">Portfolio Quality</SectionLabel>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              {qualityCards.map((c) => (
-                <MetricCard key={c.label} {...c} />
-              ))}
-            </div>
-          </section>
-        </section>
-
-        {/* Section B — two stacked charts.
-            At lg+ Section A and B share a grid row, so CSS stretches both to
-            equal height. Inside Section B we use flex-col with gap-4 between
-            cards. Chart 1 gets `lg:mt-6` (= 1.5rem = the height of Section A's
-            KPI section label + its mb-2) so the top of chart 1 lines up with
-            the top of the KPI cards. With `lg:flex-1` on both cards they split
-            the remaining height equally and chart 2's bottom lines up with the
-            bottom of the Portfolio Quality cards. At <lg the mt and flex-1
-            drop off so the charts stack naturally below Section A. */}
-        <section className="flex flex-col gap-4 lg:col-span-5">
-          <Card className="flex flex-col lg:mt-6 lg:flex-1">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-semibold">
-                Loans maturing per month
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="min-h-0 flex-1 pb-4">
+      {/* Section B — two charts side by side, directly below the KPI cards */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <Card className="flex flex-col">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-semibold">
+              Loans maturing per month
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pb-4">
+            <div className="h-64">
               <MaturityByMonthChart data={data?.maturityByMonth ?? []} />
-            </CardContent>
-          </Card>
-          <Card className="flex flex-col lg:flex-1">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-semibold">
-                Monthly collections
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="min-h-0 flex-1 pb-4">
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="flex flex-col">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-semibold">
+              Monthly collections
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pb-4">
+            <div className="h-64">
               <MonthlyCollectionsChart data={data?.actualCollectionsByMonth ?? []} />
-            </CardContent>
-          </Card>
-        </section>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
-      {/* Section C — Top 10 largest active monthly installments */}
+      {/* Section C — Loan Book Size */}
+      <section aria-labelledby="loan-book-label">
+        <SectionLabel id="loan-book-label">Loan Book Size</SectionLabel>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {loanBookCards.map((c) => (
+            <MetricCard key={c.label} {...c} />
+          ))}
+        </div>
+      </section>
+
+      {/* Section D — Portfolio Quality */}
+      <section aria-labelledby="quality-label">
+        <SectionLabel id="quality-label">Portfolio Quality</SectionLabel>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {qualityCards.map((c) => (
+            <MetricCard key={c.label} {...c} />
+          ))}
+        </div>
+      </section>
+
+      {/* Section E — Top 10 largest active monthly installments */}
       <Card>
         <CardHeader>
           <CardTitle className="text-base">

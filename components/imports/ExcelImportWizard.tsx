@@ -4,7 +4,7 @@ import { useId, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, FileSpreadsheet, Loader2, Upload, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { FileInput } from "@/components/ui/file-input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -187,9 +187,8 @@ export function ExcelImportWizard({
             >
               <div className="space-y-1.5">
                 <Label htmlFor={inputId}>Excel file (.xlsx)</Label>
-                <Input
+                <FileInput
                   id={inputId}
-                  type="file"
                   accept={ALLOWED_EXT}
                   onChange={(e) => setFile(e.target.files?.[0] ?? null)}
                 />

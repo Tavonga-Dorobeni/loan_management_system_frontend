@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { toast, toastApiError } from "@/components/toasts";
 import { ApiError } from "@/lib/api-client";
 import { writeOffLoan } from "@/lib/api/loans";
@@ -98,15 +99,12 @@ export function WriteOffLoanDialog({
 
           <div className="space-y-2 py-2">
             <Label htmlFor="write-off-reason">Reason</Label>
-            <textarea
+            <Textarea
               id="write-off-reason"
               rows={4}
               {...register("reason")}
               aria-invalid={errors.reason ? true : undefined}
-              className={cn(
-                "flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                errors.reason && "border-danger",
-              )}
+              className={cn(errors.reason && "border-danger")}
               placeholder="Why is this loan being written off?"
             />
             {errors.reason?.message && (

@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
+import { FileInput } from "@/components/ui/file-input";
 import { toast, toastApiError } from "@/components/toasts";
 import { uploadKyc, type KycDocumentType } from "@/lib/api/kyc";
 import { ALLOWED_KYC_MIME, MAX_KYC_BYTES } from "@/schemas/kyc";
@@ -113,9 +113,8 @@ export function KycUploadDialog({
         <form onSubmit={onSubmit} noValidate className="space-y-4">
           <div className="space-y-1.5">
             <Label htmlFor={inputId}>File</Label>
-            <Input
+            <FileInput
               id={inputId}
-              type="file"
               accept={ALLOWED_KYC_MIME.join(",")}
               disabled={submitting}
               aria-invalid={error ? true : undefined}

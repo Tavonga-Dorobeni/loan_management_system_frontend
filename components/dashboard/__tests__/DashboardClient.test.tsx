@@ -4,21 +4,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { server } from "@/tests/msw/server";
 import { DashboardClient } from "../DashboardClient";
 
-jest.mock("recharts", () => {
-  const Stub = ({ children }: { children?: React.ReactNode }) => <div>{children}</div>;
-  const Pass = () => null;
-  return {
-    ResponsiveContainer: Stub,
-    LineChart: Stub,
-    BarChart: Stub,
-    Line: Pass,
-    Bar: Pass,
-    XAxis: Pass,
-    YAxis: Pass,
-    CartesianGrid: Pass,
-    Tooltip: Pass,
-  };
-});
+jest.mock("react-chartjs-2", () => ({
+  Bar: () => <div data-testid="chart" />,
+  Line: () => <div data-testid="chart" />,
+}));
+jest.mock("next-themes", () => ({
+  useTheme: () => ({ theme: "light", resolvedTheme: "light", setTheme: jest.fn() }),
+}));
 
 const BASE = "http://localhost:3000/api/v1";
 

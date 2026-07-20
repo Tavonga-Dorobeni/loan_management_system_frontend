@@ -1,14 +1,9 @@
 "use client";
 
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar } from "react-chartjs-2";
+import type { ChartData, ChartOptions } from "chart.js";
+import "@/lib/charts/register";
+import { useChartTheme } from "@/lib/charts/useChartTheme";
 import { formatMonthBucket } from "@/lib/format/months";
 
 export function MaturityByMonthChart({
@@ -18,6 +13,8 @@ export function MaturityByMonthChart({
   data: { month: string; count: number }[];
   emptyLabel?: string;
 }) {
+  const theme = useChartTheme();
+
   if (!data || data.length === 0) {
     return (
       <div className="flex h-full min-h-[8rem] items-center justify-center rounded-md border border-dashed text-sm text-muted-foreground">
@@ -26,34 +23,45 @@ export function MaturityByMonthChart({
     );
   }
 
+  const chartData: ChartData<"bar"> = {
+    labels: data.map((d) => formatMonthBucket(d.month)),
+    datasets: [
+      {
+        label: "Loans",
+        data: data.map((d) => d.count),
+        backgroundColor: theme.chart1,
+        borderRadius: 4,
+        maxBarThickness: 36,
+      },
+    ],
+  };
+
+  const options: ChartOptions<"bar"> = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: theme.tooltipBg,
+        borderColor: theme.tooltipBorder,
+        borderWidth: 1,
+        titleColor: theme.tooltipFg,
+        bodyColor: theme.tooltipFg,
+      },
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: theme.axis, font: { size: 11 } } },
+      y: {
+        beginAtZero: true,
+        grid: { color: theme.grid },
+        ticks: { color: theme.axis, font: { size: 11 }, precision: 0 },
+      },
+    },
+  };
+
   return (
     <div className="h-full min-h-[8rem] w-full">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-          <XAxis
-            dataKey="month"
-            tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
-            tickFormatter={formatMonthBucket}
-          />
-          <YAxis
-            tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
-            allowDecimals={false}
-            width={28}
-          />
-          <Tooltip
-            contentStyle={{
-              backgroundColor: "hsl(var(--background))",
-              border: "1px solid hsl(var(--border))",
-              borderRadius: "0.5rem",
-              fontSize: "0.75rem",
-            }}
-            labelFormatter={(label: string) => formatMonthBucket(label)}
-            formatter={(value: number) => [String(value), "Loans"]}
-          />
-          <Bar dataKey="count" fill="hsl(var(--brand))" radius={[4, 4, 0, 0]} />
-        </BarChart>
-      </ResponsiveContainer>
+      <Bar data={chartData} options={options} />
     </div>
   );
 }

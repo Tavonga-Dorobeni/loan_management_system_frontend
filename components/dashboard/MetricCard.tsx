@@ -15,7 +15,7 @@ const CHIP_TONE: Record<MetricTone, string> = {
   success: "bg-success/10 text-success",
   warning: "bg-warning/10 text-warning",
   danger: "bg-danger/10 text-danger",
-  muted: "bg-brand/5 text-foreground",
+  muted: "bg-muted text-foreground",
 };
 
 export function MetricCard({

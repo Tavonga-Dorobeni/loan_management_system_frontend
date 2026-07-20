@@ -11,6 +11,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { cn } from "@/lib/utils";
 import type { Pagination } from "@/lib/api-client";
 import { DataTablePagination } from "./Pagination";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export type DataTableColumnMeta = {
   numeric?: boolean;
@@ -74,15 +76,19 @@ export function DataTable<T>({
           </TableHeader>
           <TableBody>
             {isLoading && data.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={columns.length} className="h-20 text-center text-muted-foreground">
-                  Loading…
-                </TableCell>
-              </TableRow>
+              Array.from({ length: 5 }).map((_, r) => (
+                <TableRow key={`skeleton-${r}`}>
+                  {columns.map((_col, c) => (
+                    <TableCell key={`skeleton-${r}-${c}`}>
+                      <Skeleton className="h-4 w-full max-w-[8rem]" />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
             ) : table.getRowModel().rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={columns.length} className="h-20 text-center text-muted-foreground">
-                  {emptyLabel}
+                <TableCell colSpan={columns.length} className="p-0">
+                  <EmptyState title={emptyLabel} className="border-0" />
                 </TableCell>
               </TableRow>
             ) : (
